@@ -29,9 +29,9 @@
 #include "rclcpp/exceptions.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/laser_scan.hpp"
-#include "tf2/exceptions.h"
-#include "tf2/time.h"
-#include "tf2/utils.h"
+#include "tf2/exceptions.hpp"
+#include "tf2/time.hpp"
+#include "tf2/utils.hpp"
 #include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
 #include "tf2_ros/buffer.h"
 #include "tf2_ros/transform_listener.h"
@@ -426,11 +426,12 @@ int main(int argc, char **argv) {
     if (rclcpp::ok()) {
       rclcpp::spin(node);
     }
-  } catch (const rclcpp::exceptions::RCLError &) {
+  } catch (const rclcpp::exceptions::RCLError &error) {
     if (rclcpp::ok()) {
+      RCLCPP_ERROR(node->get_logger(), "ROS error: %s", error.what());
       node.reset();
       rclcpp::shutdown();
-      throw;
+      return 1;
     }
   }
   node.reset();
